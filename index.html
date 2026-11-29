@@ -167,32 +167,31 @@
     // Change back to true before sending to your friend.
     const ENFORCE_DATE_LOCK = false;
 
-    // Each ornament's exact (x, y) percentage position on your illustration + its surprise
     const ornaments = [
-      { day: 1,  x: 10.2, y: 15.5, text: "Day 1: YAY!", link: "https://youtu.be/uXymCnWk9LI?is=Byz1kAvbfFOaA_M7", linkText: "yes I like this song" },
-      { day: 2,  x: 26.8, y: 17.5, text: "Day 2: A little surprise for you!" },
-      { day: 3,  x: 39.2, y: 16.5, text: "Day 3: Surprise!", image: "https://placecats.com/300/200" },
-      { day: 4,  x: 52.8, y: 21.0, text: "Day 4: woo!", link: "https://youtu.be/uXymCnWk9LI?is=Byz1kAvbfFOaA_M7", linkText: "yes I like this song" },
-      { day: 5,  x: 68.5, y: 22.0, text: "Day 5: Surprise!" },
-      { day: 6,  x: 82.0, y: 21.5, text: "Day 6: Surprise!" },
-      { day: 7,  x: 20.5, y: 28.5, text: "Day 7: woo!", link: "https://youtu.be/uXymCnWk9LI?is=Byz1kAvbfFOaA_M7", linkText: "yes I like this song"" },
-      { day: 8,  x: 34.0, y: 29.0, text: "Day 8: Surprise!" },
-      { day: 9,  x: 9.8,  y: 42.0, text: "Day 9: Surprise!" },
-      { day: 10, x: 25.2, y: 46.5, text: "Day 10: Surprise!" },
-      { day: 11, x: 60.8, y: 39.5, text: "Day 11: Surprise!" },
-      { day: 12, x: 77.2, y: 45.0, text: "Day 12: Surprise!" },
-      { day: 13, x: 91.5, y: 40.5, text: "Day 13: Surprise!" },
-      { day: 14, x: 35.0, y: 63.5, text: "Day 14: Surprise!" },
-      { day: 15, x: 61.5, y: 61.0, text: "Day 15: Surprise!" },
-      { day: 16, x: 85.2, y: 61.5, text: "Day 16: Surprise!" },
-      { day: 17, x: 9.5,  y: 67.5, text: "Day 17: Surprise!" },
-      { day: 18, x: 23.8, y: 74.0, text: "Day 18: Surprise!" },
-      { day: 19, x: 41.8, y: 76.0, text: "Day 19: Surprise!" },
-      { day: 20, x: 54.5, y: 78.0, text: "Day 20: Surprise!" },
-      { day: 21, x: 71.5, y: 76.5, text: "Day 21: Surprise!" },
-      { day: 22, x: 10.5, y: 85.0, text: "Day 22: Surprise!" },
-      { day: 23, x: 91.2, y: 82.0, text: "Day 23: Almost Christmas!" },
-      { day: 24, x: 47.5, y: 48.0, text: "Day 24: Final big surprise!", link: "https://youtube.com", linkText: "Watch Video" }
+      { day: 1,  x: 10.2, y: 15.5, text: "aminals….", link: "https://explore.org/", linkText: "Open Surprise" },
+      { day: 2,  x: 26.8, y: 17.5, text: "JoCo jumpscare TWO!!!!", link: "https://youtu.be/uL44uImNVT4?is=yWTLO1CDKPIEhI5d", linkText: "Open Surprise" },
+      { day: 3,  x: 39.2, y: 16.5, text: "", link: "https://drive.google.com/file/d/12Wfs_H3u7bBb0AjemE2SdBt6cf0JqfCT/view?usp=drivesdk", linkText: "Open Surprise" },
+      { day: 4,  x: 52.8, y: 21.0, text: "merry burgermas", link: "https://youtu.be/rRvAI6gTXqs?is=367VACbD9QFu__1u", linkText: "Open Surprise" },
+      { day: 5,  x: 68.5, y: 22.0, text: "kitty!", link: "https://drive.google.com/file/d/17HRhYyCo87q6DtzoC3ZqbpD3uBhF9BSN/view?usp=drivesdk", linkText: "Open Surprise" },
+      { day: 6,  x: 82.0, y: 21.5, text: "the website ever", link: "https://neal.fun/", linkText: "Open Surprise" },
+      { day: 7,  x: 20.5, y: 28.5, text: "", link: "https://drive.google.com/file/d/1GbQo-OPDkWt5Y8n5UNlSRrPWZnhoxqxI/view?usp=drivesdk", linkText: "Open Surprise" },
+      { day: 8,  x: 34.0, y: 29.0, text: "throw back ;P", link: "https://youtu.be/r_T2v7VJg6I?is=_jl53YtSHMeALUm-", linkText: "Open Surprise" },
+      { day: 9,  x: 9.8,  y: 42.0, text: "doing this to you", link: "https://drive.google.com/file/d/106gDhzbMKEmBNrqYYQFapCwkW29oEh8n/view?usp=drivesdk", linkText: "Open Surprise" },
+      { day: 10, x: 25.2, y: 46.5, text: "pure uncut muppet whimsy", link: "https://youtu.be/ojtGHXsTXmU?feature=shared", linkText: "Open Surprise" },
+      { day: 11, x: 60.8, y: 39.5, text: "you raise me uuup", link: "https://youtube.com/shorts/zwa3VDQUmaQ?is=F85z5fMjnqeoQeXT", linkText: "Open Surprise" },
+      { day: 12, x: 77.2, y: 45.0, text: "this ones for dad", link: "https://drive.google.com/file/d/1ekclFC_kos0ACc5hT2uc--rfsL3XIwst/view?usp=drivesdk", linkText: "Open Surprise" },
+      { day: 13, x: 91.5, y: 40.5, text: "NIGHTMARE vocal stim", link: "https://youtube.com/shorts/LHodxKtOpVo?is=JGIBHYTDzFHZ2lsV", linkText: "Open Surprise" },
+      { day: 14, x: 35.0, y: 63.5, text: "in case you haven't played in a while", link: "https://krillion.io/", linkText: "Open Surprise" },
+      { day: 15, x: 61.5, y: 61.0, text: "love this creator!", link: "https://youtu.be/420h4EyO01w?is=cnncmDyhd5EJs3Z5", linkText: "Open Surprise" },
+      { day: 16, x: 85.2, y: 61.5, text: "", link: "https://drive.google.com/file/d/172ull2QjAvTTHoMNqBR8-mNWXC1khgGo/view?usp=drivesdk", linkText: "Open Surprise" },
+      { day: 17, x: 9.5,  y: 67.5, text: "free photoshop in browser you're welcome", link: "https://www.photopea.com/", linkText: "Open Surprise" },
+      { day: 18, x: 23.8, y: 74.0, text: "VERY FIRST CHRISTMAS TO MEEEE", link: "https://youtu.be/AfZmqpF6V7A?feature=shared", linkText: "Open Surprise" },
+      { day: 19, x: 41.8, y: 76.0, text: "image of my dad", link: "https://drive.google.com/file/d/1JAl_-NdVUntMS3Sh8JpH_PkOtvK9SMKD/view?usp=drivesdk", linkText: "Open Surprise" },
+      { day: 20, x: 54.5, y: 78.0, text: "stop motion swag", link: "https://youtu.be/nE_znSndRuQ?is=-WNjxucrSwvo-Jle", linkText: "Open Surprise" },
+      { day: 21, x: 71.5, y: 76.5, text: "wait for it…", link: "https://www.google.com/search?q=fat+bear+week&oq=fat+bear+&gs_lcrp=EgZjaHJvbWUqEAgAEAAYkQIYsQMYgAQYigUyEAgAEAAYkQIYsQMYgAQYigUyDQgBEAAYkQIYgAQYigUyCggCEAAYsQMYgAQyBggDEEUYOTIHCAQQABiABDIHCAUQABiABDIHCAYQABiABDIHCAcQABiABDIHCAgQABiABDIHCAkQABiABDIHCAoQABiABDIHCAsQABiABDIHCAwQABiABDIHCA0QABiABDIHCA4QABiABNIBCDQ1MjlqMGo5qAIBsAIB&client=tablet-android-samsung-rvo1&sourceid=chrome-mobile&source=chrome.ob&ie=UTF-8", linkText: "Open Surprise" },
+      { day: 22, x: 10.5, y: 85.0, text: "obligatory JoCo", link: "https://youtu.be/B3DyxaCYlfg?is=8ae5XnyXmwFx0xfk", linkText: "Open Surprise" },
+      { day: 23, x: 91.2, y: 82.0, text: "", link: "https://drive.google.com/file/d/1kx0L_SlqSGJigMVuSadHlOrNZos_Jd2p/view?usp=drivesdk", linkText: "Open Surprise" },
+      { day: 24, x: 47.5, y: 48.0, text: "Merry Calliemas!! Add your final surprise link here!", link: "https://youtube.com", linkText: "Open Final Surprise" }
     ];
 
     const calendarEl = document.getElementById('calendar');
