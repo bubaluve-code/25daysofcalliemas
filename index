@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advent Calendar</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #091511;
+      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      color: #fdfbf7;
+    }
+
+    /* Container locked to your artwork's 16:9 aspect ratio */
+    .calendar-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 1100px;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .bg-art {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Clickable Ornament Buttons */
+    .ornament-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: clamp(28px, 4vw, 48px);
+      height: clamp(28px, 4vw, 48px);
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 25, 20, 0.45);
+      backdrop-filter: blur(2px);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ornament-btn:hover {
+      transform: translate(-50%, -50%) scale(1.2);
+      background: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Make Day 24 (the big center star) slightly larger */
+    .ornament-btn.day-24 {
+      width: clamp(42px, 6vw, 72px);
+      height: clamp(42px, 6vw, 72px);
+      font-size: clamp(1.1rem, 2.2vw, 1.7rem);
+      background: rgba(160, 90, 0, 0.45);
+    }
+
+    /* Visual indicator for already-opened ornaments */
+    .ornament-btn.opened {
+      background: rgba(255, 255, 255, 0.85);
+      color: #132a22;
+      text-shadow: none;
+    }
+
+    /* Pop-up Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+    .modal-backdrop.active { display: flex; }
+
+    .modal-content {
+      background: #fdfbf7;
+      color: #1a2e26;
+      padding: 2rem;
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      animation: popIn 0.2s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-content h2 { margin-bottom: 0.75rem; color: #c84b31; }
+    .modal-content p { line-height: 1.5; font-size: 1.05rem; }
+    .modal-content img {
+      max-width: 100%;
+      max-height: 260px;
+      object-fit: contain;
+      border-radius: 10px;
+      margin-top: 1rem;
+    }
+
+    .modal-link {
+      display: inline-block;
+      margin-top: 1.25rem;
+      padding: 0.65rem 1.3rem;
+      background: #1f6e50;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    .modal-link:hover { background: #17543d; }
+
+    .close-btn {
+      display: block;
+      margin: 1.25rem auto 0;
+      padding: 0.5rem 1.2rem;
+      background: transparent;
+      color: #555;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calendar-wrapper" id="calendar">
+    <!-- Replace 'background.png' with your saved image filename -->
+    <img src="background.png" alt="Advent Calendar Background" class="bg-art">
+  </div>
+
+  <!-- Surprise Pop-up Modal -->
+  <div class="modal-backdrop" id="modal" onclick="if(event.target === this) closeModal()">
+    <div class="modal-content">
+      <h2 id="modal-title">December 1</h2>
+      <p id="modal-text"></p>
+      <div id="modal-extra"></div>
+      <button class="close-btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // SET TO false WHILE TESTING SO YOU CAN CLICK ALL DOORS!
+    // Change back to true before sending to your friend.
+    const ENFORCE_DATE_LOCK = false;
+
+    // Each ornament's exact (x, y) percentage position on your illustration + its surprise
+    const ornaments = [
+      { day: 1,  x: 10.2, y: 15.5, text: "Day 1: Happy December!", link: "https://open.spotify.com", linkText: "Open Playlist" },
+      { day: 2,  x: 26.8, y: 17.5, text: "Day 2: A little surprise for you!" },
+      { day: 3,  x: 39.2, y: 16.5, text: "Day 3: Surprise!", image: "https://placecats.com/300/200" },
+      { day: 4,  x: 52.8, y: 21.0, text: "Day 4: Surprise!" },
+      { day: 5,  x: 68.5, y: 22.0, text: "Day 5: Surprise!" },
+      { day: 6,  x: 82.0, y: 21.5, text: "Day 6: Surprise!" },
+      { day: 7,  x: 20.5, y: 28.5, text: "Day 7: Surprise!" },
+      { day: 8,  x: 34.0, y: 29.0, text: "Day 8: Surprise!" },
+      { day: 9,  x: 9.8,  y: 42.0, text: "Day 9: Surprise!" },
+      { day: 10, x: 25.2, y: 46.5, text: "Day 10: Surprise!" },
+      { day: 11, x: 60.8, y: 39.5, text: "Day 11: Surprise!" },
+      { day: 12, x: 77.2, y: 45.0, text: "Day 12: Surprise!" },
+      { day: 13, x: 91.5, y: 40.5, text: "Day 13: Surprise!" },
+      { day: 14, x: 35.0, y: 63.5, text: "Day 14: Surprise!" },
+      { day: 15, x: 61.5, y: 61.0, text: "Day 15: Surprise!" },
+      { day: 16, x: 85.2, y: 61.5, text: "Day 16: Surprise!" },
+      { day: 17, x: 9.5,  y: 67.5, text: "Day 17: Surprise!" },
+      { day: 18, x: 23.8, y: 74.0, text: "Day 18: Surprise!" },
+      { day: 19, x: 41.8, y: 76.0, text: "Day 19: Surprise!" },
+      { day: 20, x: 54.5, y: 78.0, text: "Day 20: Surprise!" },
+      { day: 21, x: 71.5, y: 76.5, text: "Day 21: Surprise!" },
+      { day: 22, x: 10.5, y: 85.0, text: "Day 22: Surprise!" },
+      { day: 23, x: 91.2, y: 82.0, text: "Day 23: Almost Christmas!" },
+      { day: 24, x: 47.5, y: 48.0, text: "Day 24: Final big surprise!", link: "https://youtube.com", linkText: "Watch Video" }
+    ];
+
+    const calendarEl = document.getElementById('calendar');
+    const openedDays = JSON.parse(localStorage.getItem('openedAdventOrnaments')) || [];
+
+    ornaments.forEach(item => {
+      const btn = document.createElement('button');
+      btn.className = 'ornament-btn';
+      if (item.day === 24) btn.classList.add('day-24');
+      if (openedDays.includes(item.day)) btn.classList.add('opened');
+
+      btn.textContent = item.day;
+      btn.style.left = `${item.x}%`;
+      btn.style.top = `${item.y}%`;
+      btn.setAttribute('aria-label', `December ${item.day}`);
+
+      btn.addEventListener('click', () => openOrnament(item, btn));
+      calendarEl.appendChild(btn);
+    });
+
+    function openOrnament(item, btnEl) {
+      const today = new Date();
+      const isDecember = today.getMonth() === 11;
+      const currentDay = today.getDate();
+
+      if (ENFORCE_DATE_LOCK && (!isDecember || currentDay < item.day)) {
+        alert(`No peeking! Come back on December ${item.day} to open this ornament.`);
+        return;
+      }
+
+      if (!openedDays.includes(item.day)) {
+        openedDays.push(item.day);
+        localStorage.setItem('openedAdventOrnaments', JSON.stringify(openedDays));
+        btnEl.classList.add('opened');
+      }
+
+      document.getElementById('modal-title').textContent = `December ${item.day}`;
+      document.getElementById('modal-text').textContent = item.text || '';
+
+      const extraEl = document.getElementById('modal-extra');
+      extraEl.innerHTML = '';
+
+      if (item.image) {
+        const img = document.createElement('img');
+        img.src = item.image;
+        extraEl.appendChild(img);
+      }
+
+      if (item.link) {
+        const a = document.createElement('a');
+        a.href = item.link;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'modal-link';
+        a.textContent = item.linkText || 'Open Surprise';
+        extraEl.appendChild(a);
+      }
+
+      document.getElementById('modal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('active');
+    }
+  </script>
+</body>
+</html>
